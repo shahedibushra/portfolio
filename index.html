@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Bushra Shahedi — psychology, research, human behaviour, communication and technology.">
+  <title>Bushra Shahedi | Psychology, Research & Strategy</title>
+  <style>
+    :root {
+      --ink: #18251f;
+      --muted: #64736a;
+      --paper: #f7f7f1;
+      --white: #fffefa;
+      --green: #315b49;
+      --lime: #d8e5a8;
+      --line: #e3e7dd;
+      --serif: Georgia, "Times New Roman", serif;
+      --sans: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--sans); line-height: 1.6; }
+    a { color: inherit; }
+    .wrap { width: min(1120px, calc(100% - 44px)); margin: auto; }
+    header { position: sticky; top: 0; z-index: 10; background: rgba(247,247,241,.92); backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
+    nav { min-height: 70px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { font-family: var(--serif); font-size: 21px; font-weight: 700; text-decoration: none; letter-spacing: -.4px; }
+    .navlinks { display: flex; gap: 22px; flex-wrap: wrap; align-items: center; }
+    .navlinks a { font-size: 12px; color: var(--muted); text-decoration: none; font-weight: 650; }
+    .navlinks a:hover { color: var(--green); }
+    .hero { padding: 86px 0 78px; display: grid; grid-template-columns: 1.08fr .92fr; gap: 58px; align-items: center; }
+    .portrait-wrap { position: relative; max-width: 430px; justify-self: end; width: 100%; }
+    .portrait-wrap::before { content: ""; position: absolute; inset: 18px -18px -18px 18px; border: 1px solid #b9c9b5; z-index: 0; }
+    .portrait { position: relative; z-index: 1; display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: center 38%; filter: saturate(.92); }
+    .portrait-caption { position: absolute; z-index: 2; left: -22px; bottom: 22px; background: var(--lime); color: var(--ink); padding: 10px 14px; font-size: 10px; letter-spacing: 1.2px; font-weight: 800; text-transform: uppercase; }
+    .eyebrow { color: var(--green); font-size: 11px; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; }
+    h1 { font-family: var(--serif); font-weight: 500; font-size: clamp(56px, 8vw, 100px); line-height: .98; letter-spacing: -5px; margin: 18px 0 24px; }
+    h1 span { color: var(--green); font-style: italic; }
+    .intro { max-width: 650px; color: #4d5c53; font-size: 18px; line-height: 1.75; }
+    .hero-note { border-left: 2px solid var(--green); padding: 8px 0 8px 22px; color: var(--muted); font-family: var(--serif); font-size: 20px; line-height: 1.5; margin-top: 30px; }
+    .hero-note strong { display: block; color: var(--ink); font: 700 11px var(--sans); letter-spacing: 1.4px; text-transform: uppercase; margin-top: 16px; }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+    .btn { display: inline-block; padding: 12px 18px; border: 1px solid var(--green); background: var(--green); color: white; text-decoration: none; font-size: 12px; font-weight: 750; border-radius: 3px; }
+    .btn.alt { color: var(--green); background: transparent; }
+    section { padding: 78px 0; border-top: 1px solid var(--line); }
+    .section-head { display: flex; align-items: baseline; justify-content: space-between; gap: 20px; margin-bottom: 34px; }
+    h2 { font: 500 clamp(34px, 4vw, 49px)/1.1 var(--serif); letter-spacing: -1.5px; margin: 0; }
+    .section-kicker { color: var(--muted); font-size: 12px; }
+    .about-grid { display: grid; grid-template-columns: .75fr 1.25fr; gap: 70px; }
+    .about-lead { font: 26px/1.45 var(--serif); }
+    .about-copy { color: var(--muted); max-width: 660px; }
+    .tags { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 24px; }
+    .tag { border: 1px solid #dce3d7; background: #fbfcf7; padding: 7px 11px; border-radius: 2px; color: #52645a; font-size: 11px; font-weight: 650; }
+    .cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+    .card { background: var(--white); border: 1px solid var(--line); padding: 25px; min-height: 190px; }
+    .card .meta, .meta { color: var(--green); font-size: 10px; letter-spacing: 1.2px; text-transform: uppercase; font-weight: 800; }
+    h3 { font: 500 24px/1.25 var(--serif); margin: 10px 0 8px; }
+    .card p { color: var(--muted); font-size: 13px; margin: 0; }
+    .timeline { border-top: 1px solid var(--line); }
+    .item { display: grid; grid-template-columns: 190px 1fr; gap: 30px; padding: 25px 0; border-bottom: 1px solid var(--line); }
+    .date { color: var(--green); font-size: 11px; font-weight: 800; letter-spacing: .5px; }
+    .item h3 { margin: 0 0 4px; font-size: 23px; }
+    .org { color: var(--muted); font-size: 12px; font-style: italic; margin-bottom: 10px; }
+    .item p { color: #58665d; font-size: 13px; margin: 0; max-width: 760px; }
+    .project { display: grid; grid-template-columns: 54px 1fr; gap: 20px; padding: 24px 0; border-bottom: 1px solid var(--line); }
+    .number { font: 24px var(--serif); color: #8a9a80; }
+    .project h3 { margin: 0 0 6px; }
+    .project p { color: var(--muted); font-size: 13px; max-width: 760px; margin: 0; }
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; }
+    .plain-list { list-style: none; padding: 0; margin: 18px 0 0; }
+    .plain-list li { padding: 10px 0; border-bottom: 1px solid var(--line); color: #56645b; font-size: 13px; }
+    .cv-panel { background: #eaf0e6; padding: 30px; display: flex; align-items: center; justify-content: space-between; gap: 22px; }
+    .cv-panel h3 { margin: 0 0 5px; }
+    .cv-panel p { color: var(--muted); font-size: 12px; margin: 0; }
+    footer { background: #1d3027; color: #f5f5ed; padding: 60px 0 28px; }
+    footer h2 { max-width: 620px; }
+    footer p { color: #c1cec4; font-size: 13px; }
+    .footer-bottom { display: flex; justify-content: space-between; gap: 20px; border-top: 1px solid #405348; padding-top: 20px; margin-top: 45px; color: #aebdb2; font-size: 11px; }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 18px; }
+    .footer-links a { text-decoration: none; }
+    @media (max-width: 760px) {
+      .navlinks { gap: 12px; }
+      .navlinks a { font-size: 10px; }
+      .hero { grid-template-columns: 1fr; padding: 65px 0 60px; gap: 34px; }
+      .portrait-wrap { justify-self: center; max-width: 360px; width: calc(100% - 18px); margin: 0 18px 18px 0; }
+      .portrait-caption { left: -10px; }
+      h1 { letter-spacing: -3px; }
+      .about-grid, .two-col { grid-template-columns: 1fr; gap: 22px; }
+      .cards { grid-template-columns: 1fr; }
+      .item { grid-template-columns: 1fr; gap: 8px; }
+      .section-head { display: block; }
+      .section-kicker { display: block; margin-top: 8px; }
+      .cv-panel { align-items: flex-start; flex-direction: column; }
+      .footer-bottom { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+<header>
+  <nav class="wrap">
+    <a class="brand" href="#top">Bushra Shahedi<span style="color:#78906e">.</span></a>
+    <div class="navlinks">
+      <a href="#about">ABOUT</a><a href="#experience">EXPERIENCE</a><a href="#research">RESEARCH</a><a href="#education">EDUCATION</a><a href="#contact">CONTACT</a>
+    </div>
+  </nav>
+</header>
+
+<main id="top">
+  <div class="wrap hero">
+    <div>
+      <div class="eyebrow">Psychology · Research · Communication</div>
+      <h1>Curious about<br>people. <span>Driven</span><br>by questions.</h1>
+      <p class="intro">I’m Bushra, a psychology undergraduate at Jesus and Mary College, University of Delhi. I’m interested in understanding people and translating research into work that is thoughtful, accessible and useful.</p>
+      <div class="actions">
+        <a class="btn" href="#research">Explore my work</a>
+        <a class="btn alt" href="mailto:shahedibushra@gmail.com">Get in touch</a>
+      </div>
+      <div class="hero-note">
+        “The most interesting work happens where human behaviour, evidence and real-world questions meet.”
+        <strong>Areas of interest</strong>
+      </div>
+    </div>
+    <div class="portrait-wrap">
+      <img class="portrait" src="bushra-profile.jpg" alt="Portrait of Bushra Shahedi">
+      <div class="portrait-caption">Bushra Shahedi · Delhi, India</div>
+    </div>
+  </div>
+
+  <section id="about">
+    <div class="wrap">
+      <div class="section-head"><h2>A little about me</h2><span class="section-kicker">01 / PERSPECTIVE</span></div>
+      <div class="about-grid">
+        <div class="about-lead">I like asking better questions — and doing the careful work needed to answer them.</div>
+        <div>
+          <p class="about-copy">My experience spans qualitative and quantitative research, clinical psychology exposure, evidence-based content, UX research and marketing at an AI startup. Across these settings, I’ve been drawn to the same challenge: understanding what people need, how they think, and how ideas can be communicated responsibly.</p>
+          <p class="about-copy">I’m currently pursuing a BA in Psychology (Hons) with Research at Jesus and Mary College, Delhi, and developing my interests in clinical psychology and applied research.</p>
+          <div class="tags">
+            <span class="tag">Psychology</span><span class="tag">Qualitative research</span><span class="tag">Quantitative research</span><span class="tag">Thematic analysis</span><span class="tag">UX research</span><span class="tag">Content strategy</span><span class="tag">Generative AI</span><span class="tag">Market research</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="experience">
+    <div class="wrap">
+      <div class="section-head"><h2>Experience</h2><span class="section-kicker">02 / WHERE I’VE CONTRIBUTED</span></div>
+      <div class="timeline">
+        <article class="item"><div class="date">NOV 2026 — PRESENT</div><div><h3>Marketing & Business Development Intern</h3><div class="org">Cyran AI · IIT Delhi · On-site</div><p>Contributing to go-to-market content for Buddhi Kit, an AI product, through marketing write-ups and product messaging. Conducting market research to inform positioning and audience understanding, and building presentation decks for prospective partners and stakeholders.</p></div></article>
+        <article class="item"><div class="date">JUL 2026 — PRESENT</div><div><h3>Research Intern</h3><div class="org">I Am Wellbeing · Remote, New Delhi</div><p>Assisted in a nationwide quantitative study on the impact of Adverse Childhood Experiences (ACEs) across India. Also working on interview-based qualitative research on women’s experiences in combat sports and synthesising findings through thematic analysis.</p></div></article>
+        <article class="item"><div class="date">AUG 2026 — SEP 2026</div><div><h3>Child Psychology Content Creator</h3><div class="org">The Honest Mom Edit · Remote · Part-time</div><p>Developed evidence-based child development and parenting content, translating psychological research into accessible, practical communication for parents.</p></div></article>
+        <article class="item"><div class="date">JUL 2025 — AUG 2025</div><div><h3>Clinical Psychology Intern</h3><div class="org">Unique Psychological Services · On-site</div><p>Gained on-site exposure to clinical psychology practice, including Cognitive Behavioural Therapy (CBT) and child development.</p></div></article>
+      </div>
+    </div>
+  </section>
+
+  <section id="research">
+    <div class="wrap">
+      <div class="section-head"><h2>Research & projects</h2><span class="section-kicker">03 / QUESTIONS I’M EXPLORING</span></div>
+      <article class="project"><div class="number">01</div><div><div class="meta">Ongoing · I Am Wellbeing</div><h3>Women in Combat Sports in India</h3><p>A qualitative research project exploring the experiences of women across combat sports in India through interviews and data collection. The work uses thematic analysis and a trauma-informed approach. Guide: Atufa Khan, Trauma-Informed Psychologist.</p></div></article>
+      <article class="project"><div class="number">02</div><div><div class="meta">SEP 2026 — PRESENT · JMC, UNIVERSITY OF DELHI</div><h3>Critical and Intentional Use of Generative AI among University Students</h3><p>An academic research project examining how university students use Generative AI and developing an intervention to encourage critical, intentional and responsible use, recognition of limitations, and more independent decision-making. Supervisor: Prof. Betina Abrahm, Department of Psychology.</p></div></article>
+    </div>
+  </section>
+
+  <section id="education">
+    <div class="wrap">
+      <div class="section-head"><h2>Education & toolkit</h2><span class="section-kicker">04 / FOUNDATIONS</span></div>
+      <div class="two-col">
+        <div>
+          <div class="meta">Education</div>
+          <ul class="plain-list">
+            <li><strong>Jesus and Mary College (JMC), Delhi</strong><br>BA Psychology (Hons) with Research · Aug 2023 – Jun 2027</li>
+            <li><strong>Delhi Public School, R. K. Puram</strong><br>High School Diploma · 2017 – 2023</li>
+          </ul>
+          <div class="meta" style="margin-top:32px">Volunteering</div>
+          <ul class="plain-list">
+            <li>Child Education Volunteer · Jesus and Mary College Education Program · Sep 2023 – Sep 2024</li>
+            <li>Social Entrepreneurship Volunteer · Enactus JMC, Project Sugam (plastic waste) · Oct 2023 – Oct 2024</li>
+          </ul>
+        </div>
+        <div>
+          <div class="meta">Skills</div>
+          <ul class="plain-list">
+            <li>Qualitative research · Interviewing · Thematic analysis</li>
+            <li>Quantitative research · Data collection</li>
+            <li>Clinical psychology & CBT · Trauma-informed care</li>
+            <li>Psychological assessment · Analytical writing</li>
+            <li>UX research & usability testing</li>
+            <li>Market research · Content strategy & copywriting</li>
+            <li>Presentation making · Business development support</li>
+            <li>Generative AI familiarity · Attention to detail</li>
+          </ul>
+          <div class="meta" style="margin-top:32px">Certifications & courses</div>
+          <ul class="plain-list">
+            <li>Google UX Design Professional Certificate · Google · Nov 2026</li>
+            <li>Introduction to Data Science · Johns Hopkins University · Oct 2026 – Present</li>
+            <li>Course on Schizophrenia · Wesleyan University · Mar 2023</li>
+            <li>Introduction to Psychology · Yale University · Oct 2022</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="cv">
+    <div class="wrap">
+      <div class="section-head"><h2>My CVs</h2><span class="section-kicker">05 / MORE DETAIL</span></div>
+      <div class="cv-panel">
+        <div><h3>Psychology-focused CV</h3><p>For clinical, research and psychology-related opportunities.</p></div>
+        <a class="btn" href="Bushra_Shahedi_Psychology_CV.pdf" download>Download PDF ↗</a>
+      </div>
+      <div class="cv-panel" style="margin-top:12px">
+        <div><h3>Research & strategy CV</h3><p>For research, UX, content, marketing and business roles.</p></div>
+        <a class="btn" href="Bushra_Shahedi_Research_and_Strategy_CV.pdf" download>Download PDF ↗</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer id="contact">
+  <div class="wrap">
+    <div class="eyebrow" style="color:#d8e5a8">LET’S CONNECT</div>
+    <h2>Have a question, an idea, or an opportunity?</h2>
+    <p>I’d be glad to hear from you.</p>
+    <div class="actions">
+      <a class="btn" style="background:#d8e5a8;color:#1d3027;border-color:#d8e5a8" href="mailto:shahedibushra@gmail.com">Email me</a>
+      <a class="btn alt" style="color:#f5f5ed;border-color:#a8b9ac" href="https://www.linkedin.com/in/bushra-shahedi-079290337/" target="_blank" rel="noopener">LinkedIn ↗</a>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Bushra Shahedi</span>
+      <div class="footer-links"><a href="mailto:shahedibushra@gmail.com">shahedibushra@gmail.com</a><span>Delhi, India</span></div>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
